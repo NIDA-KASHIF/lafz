@@ -358,7 +358,7 @@ function renderRead(){
  const S=D.surahs[s.n-78],A=S.a[s.a],ws=A.w,n=ws.length,sum=s.w>=n;
  $('stitle').innerHTML=`${esc(S.tr)}<b lang="ar">${esc(S.ar)}</b><small>${esc(S.en)} · Surah ${S.n}</small>`;
  $('tabs').innerHTML=S.a.map((_,i)=>`<button data-a="${i}" aria-current="${i==s.a}" aria-label="Ayah ${i+1}">${i+1}</button>`).join('');
- const cur=$('tabs').querySelector('[aria-current=true]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+ const tb=$('tabs'),cur=tb.querySelector('[aria-current=true]');if(cur)tb.scrollLeft=cur.offsetLeft-tb.clientWidth/2+cur.offsetWidth/2;
  $('count').textContent=sum?'Full ayah':`Word ${s.w+1} of ${n}`;
  $('ref').textContent=`${S.tr} ${S.n}:${s.a+1}`;
  $('ayah').innerHTML=ws.map((w,i)=>`<button class="w${sum||i==s.w?' on':''}" data-i="${i}" aria-label="Word ${i+1}"><span>${segHTML(w)}</span><small>${i+1}</small></button>`).join('')+`<span class="end">﴿${arn(s.a+1)}﴾</span>`;
