@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lafz · Juz Amma</title>
-<meta name="claude:search" content="A word-by-word study app for Juz Amma, the last 37 surahs of the Quran. Tap any Arabic word to see its English and Urdu meaning, its three-letter root and every other word from that root, and its tajweed rules with spoken explanations. Opens with a mushaf that fills the screen and opens onto Surah An-Naba. Dark night-sky style, similar to Quran word-by-word and Arabic root learning apps.">
+<meta name="claude:search" content="A word-by-word study app for Juz Amma, the last 37 surahs of the Quran. Tap any Arabic word to see its English and Urdu meaning, its three-letter root and every other word from that root, and its tajweed rules with spoken explanations. Opens with a mushaf that fills the screen and opens onto a Juz Amma title page before the surah list. Dark night-sky style, similar to Quran word-by-word and Arabic root learning apps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@500;600&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
@@ -61,13 +61,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 @keyframes faceOff{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes faceOn{0%,49%{opacity:0}50%,100%{opacity:1}}
 </style>
 
+<style>
+.jz{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;animation:fadeIn .9s 2.9s forwards}
+.jz p{margin:0}
+.jzar{font:calc(var(--bw)*.3)/1.5 'Amiri Quran',serif;color:var(--rose);text-shadow:0 0 30px rgba(255,143,177,.35)}
+.jzur{font:600 calc(var(--bw)*.075)/2.2 'Noto Nastaliq Urdu',serif;color:var(--ink)}
+.jzen{font:600 calc(var(--bw)*.065)/1.3 'Cormorant Garamond',serif;color:var(--ink)}
+.jzs{font:calc(var(--bw)*.04)/1.6 Inter,sans-serif;color:var(--mute);margin-top:calc(var(--bw)*.02)!important}
+</style>
 <div id="intro" aria-label="Opening the Quran">
   <button class="skip" id="skip">Skip</button>
   <div class="bk" id="bk">
     <div class="pg"><div class="fr">
-      <div class="sh" lang="ar">سُورَةُ ٱلنَّبَإِ</div>
-      <p class="tx" lang="ar"><span style="animation-delay:2.90s">عَمَّ يَتَسَآءَلُونَ <em>﴿١﴾</em></span> <span style="animation-delay:3.05s">عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ <em>﴿٢﴾</em></span> <span style="animation-delay:3.20s">ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ <em>﴿٣﴾</em></span> <span style="animation-delay:3.35s">كَلَّا سَيَعْلَمُونَ <em>﴿٤﴾</em></span> <span style="animation-delay:3.50s">ثُمَّ كَلَّا سَيَعْلَمُونَ <em>﴿٥﴾</em></span></p>
-      <div class="pn">٥٨٢</div>
+      <div class="sh" lang="ar">الجُزْءُ الثَّلَاثُونَ</div>
+      <div class="jz"><p class="jzar" lang="ar">عَمَّ</p><p class="jzur" lang="ur">عَمّ پارہ</p><p class="jzen">Juz Amma · Para 30</p><p class="jzs">37 surahs · 564 ayat</p></div>
+      <div class="pn">٣٠</div>
     </div></div>
     <div class="cv">
       <div class="cf"><div class="gb"></div><div class="glw"></div><div class="md">
@@ -82,6 +90,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 
 <style>
 .head{max-width:900px;margin:0 auto;padding-bottom:0}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.lg0{width:40px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:5px}
+.lg0 svg{width:100%;height:100%}
+.brand b{display:block;font:700 20px/1 'Cormorant Garamond',serif;letter-spacing:.12em}
+.brand small{display:block;font-size:12px;color:var(--mute);margin-top:3px}
 .head h1{font:600 clamp(30px,5vw,44px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0;text-wrap:balance}
 .head h1 b{font:400 .9em 'Amiri Quran',serif;color:var(--rose);margin-inline-start:.3em}
 .head p{color:var(--mute);margin:8px 0 18px;max-width:62ch}
@@ -93,6 +106,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 .tog[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
 </style>
 <header class="band head">
+  <div class="brand"><span class="lg0"><svg viewBox="0 0 100 110" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M18 102V50C18 30 37 17 50 6C63 17 82 30 82 50V102Z" stroke="rgba(134,201,255,.85)" stroke-width="1.6"/><path d="M25 102V53C25 36 40 25 50 15C60 25 75 36 75 53V102" stroke="rgba(255,143,177,.45)" stroke-width="1"/><path d="M56 34A12 12 0 1 0 56 56A9 9 0 1 1 56 34Z" fill="rgba(255,143,177,.9)"/><path d="M50 92C42 86 32 86 24 89V70C32 67 42 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 92C58 86 68 86 76 89V70C68 67 58 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 73V92M29 76C35 74 41 74 46 77M29 81C35 79 41 79 46 82M54 77C59 74 65 74 71 76M54 82C59 79 65 79 71 81" stroke="rgba(243,234,216,.55)" stroke-width="1"/><path d="M14 102H86" stroke="rgba(134,201,255,.5)" stroke-width="1"/></svg></span><span><b>LAFZ</b><small>by Nida Kashif</small></span></div>
   <h1>Juz Amma, word by word <b lang="ar">جُزْءُ عَمَّ</b></h1>
   <p>37 surahs, 564 ayat, 2,308 words. Tap any word for its meaning, its root and its tajweed. <span class="ur" lang="ur">ہر لفظ پر ٹیپ کریں — معنی، مادہ اور تجوید۔</span></p>
   <div class="ctl">
@@ -383,7 +397,7 @@ $('stage').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changed
 function route(){const h=location.hash;let m;
  if(m=h.match(/^#s(\d+)-(\d+)$/)){const n=+m[1],a=+m[2]-1;if(n>=78&&n<=114&&D.surahs[n-78].a[a]){s.n=n;s.a=a;s.w=0;show('read');return}}
  if(m=h.match(/^#root-(\d+)$/)){if(ROOTS[+m[1]]){s.r=+m[1];show('root');return}}
- show(s.v==='root'&&ROOTS[s.r]?'root':s.v==='read'?'read':'list')}
+ show('list')}
 addEventListener('hashchange',()=>D&&route());
 
 fetch('data.json').then(r=>r.json()).then(d=>{
