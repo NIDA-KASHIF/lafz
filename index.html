@@ -97,6 +97,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 <style>
 .head{max-width:900px;margin:0 auto;padding-bottom:0}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.shr{margin-inline-start:auto;min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;font-weight:600;font-size:14px}
+.shr svg{width:18px;height:18px;color:var(--rose)}
 .lg0{width:40px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:5px}
 .lg0 svg{width:100%;height:100%}
 .brand b{display:block;font:700 20px/1 'Cormorant Garamond',serif;letter-spacing:.12em}
@@ -112,7 +114,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 .tog[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
 </style>
 <header class="band head">
-  <div class="brand"><span class="lg0"><svg viewBox="0 0 100 110" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M18 102V50C18 30 37 17 50 6C63 17 82 30 82 50V102Z" stroke="rgba(134,201,255,.85)" stroke-width="1.6"/><path d="M25 102V53C25 36 40 25 50 15C60 25 75 36 75 53V102" stroke="rgba(255,143,177,.45)" stroke-width="1"/><path d="M56 34A12 12 0 1 0 56 56A9 9 0 1 1 56 34Z" fill="rgba(255,143,177,.9)"/><path d="M50 92C42 86 32 86 24 89V70C32 67 42 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 92C58 86 68 86 76 89V70C68 67 58 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 73V92M29 76C35 74 41 74 46 77M29 81C35 79 41 79 46 82M54 77C59 74 65 74 71 76M54 82C59 79 65 79 71 81" stroke="rgba(243,234,216,.55)" stroke-width="1"/><path d="M14 102H86" stroke="rgba(134,201,255,.5)" stroke-width="1"/></svg></span><span><b>LAFZ</b><small>by Nida Kashif</small></span></div>
+  <div class="brand"><span class="lg0"><svg viewBox="0 0 100 110" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M18 102V50C18 30 37 17 50 6C63 17 82 30 82 50V102Z" stroke="rgba(134,201,255,.85)" stroke-width="1.6"/><path d="M25 102V53C25 36 40 25 50 15C60 25 75 36 75 53V102" stroke="rgba(255,143,177,.45)" stroke-width="1"/><path d="M56 34A12 12 0 1 0 56 56A9 9 0 1 1 56 34Z" fill="rgba(255,143,177,.9)"/><path d="M50 92C42 86 32 86 24 89V70C32 67 42 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 92C58 86 68 86 76 89V70C68 67 58 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 73V92M29 76C35 74 41 74 46 77M29 81C35 79 41 79 46 82M54 77C59 74 65 74 71 76M54 82C59 79 65 79 71 81" stroke="rgba(243,234,216,.55)" stroke-width="1"/><path d="M14 102H86" stroke="rgba(134,201,255,.5)" stroke-width="1"/></svg></span><span><b>LAFZ</b><small>by Nida Kashif</small></span><button class="shr" id="share" aria-label="Share Lafz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button></div>
   <h1>Juz Amma, word by word <b lang="ar">جُزْءُ عَمَّ</b></h1>
   <p>37 surahs, 564 ayat, 2,308 words. Tap any word for its meaning, its root and its tajweed. <span class="ur" lang="ur">ہر لفظ پر ٹیپ کریں — معنی، مادہ اور تجوید۔</span></p>
   <div class="ctl">
@@ -417,6 +419,11 @@ fetch('data.json').then(r=>r.json()).then(d=>{
 render();
 
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+$('share').onclick=async()=>{
+ const base='https://nida-kashif.github.io/lafz/';const url=s.v==='read'?base+`#s${s.n}-${s.a+1}`:base;
+ const text=s.v==='read'&&D?`${D.surahs[s.n-78].tr} ${s.n}:${s.a+1} — word by word, with roots and tajweed`:'Juz Amma word by word: English & Urdu meanings, roots, tajweed and recitation';
+ try{if(navigator.share){await navigator.share({title:'Lafz · Juz Amma',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);toast('Link copied · لنک کاپی ہو گیا')}catch(e){toast(url)}};
 const intro=$('intro'),bk=$('bk');
 const endIntro=()=>{if(intro&&intro.isConnected)intro.remove()};
 if(!intro){}else if(still.matches)endIntro();else{
