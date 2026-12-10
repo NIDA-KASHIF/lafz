@@ -122,8 +122,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 .rec,.hw{min-height:40px;border:1px solid rgba(255,143,177,.5);background:rgba(255,143,177,.08);color:var(--rose);border-radius:999px;padding:0 14px;font-weight:600;font-size:14px}
 .rec[aria-pressed=true]{background:var(--rose);color:var(--bg)}.hw{margin-top:10px}
 .ayah{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 8px;padding:10px 14px 4px;direction:rtl}
-.w{background:none;border:0;opacity:.4;display:inline-flex;flex-direction:column;align-items:center;padding:2px 4px;border-radius:12px;transition:opacity .3s}
-.w>span{font:clamp(26px,5.6vw,40px)/1.85 'Amiri Quran',serif}
+.w{background:none;border:0;opacity:.5;display:inline-flex;flex-direction:column;align-items:center;padding:2px 4px;border-radius:12px;transition:opacity .3s}
+.w>span{font:clamp(28px,6vw,44px)/1.85 'Amiri Quran',serif}
+.tjc{color:var(--c);text-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}
+body.tjon .w{opacity:.62}body.tjon .w.on{opacity:1}
 .w small{font-size:11px;color:var(--mute);border-top:1px solid var(--line);padding-top:2px;width:100%;text-align:center}
 .w.on{opacity:1}.w.on small{border-color:var(--rose);color:var(--rose)}
 .end{font:26px 'Amiri Quran',serif;color:var(--mute);align-self:center}
@@ -231,25 +233,25 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const arn=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const TR={
-ham_wasl:['#93aab0','Hamzat al-Waṣl','ہمزۂ وصل','Voiced only when you start from this word; when joining from before, it drops.','صرف اسی لفظ سے شروع کرنے پر پڑھا جاتا ہے، ملا کر پڑھیں تو گر جاتا ہے۔'],
-laam_shamsiyah:['#8fe3c5','Lām Shamsiyyah','لامِ شمسی','The lām of “al” is silent; the next letter is doubled instead.','الف لام کا لام نہیں پڑھا جاتا، اگلا حرف مشدد ہو کر ادا ہوتا ہے۔'],
-slnt:['#6f8790','Silent letter','خاموش حرف','Written but not pronounced.','لکھا جاتا ہے مگر پڑھا نہیں جاتا۔'],
-madda_normal:['#86c9ff','Madd Ṭabīʿī — 2 counts','مدِ طبعی — دو حرکت','Hold the long vowel (ā, ī, ū) for exactly 2 counts.','حرفِ مد یعنی الف، واؤ یا یاء کو پوری دو حرکت تک کھینچیں۔'],
-madda_permissible:['#5aa7ff','Madd Jāʾiz — 2, 4 or 6','مدِ جائز — دو، چار یا چھ','A permissible stretch of 2, 4 or 6 counts, as when you stop at the end of an ayah.','دو، چار یا چھ حرکت تک کھینچنا جائز ہے، جیسے آیت کے آخر پر وقف کرتے وقت۔'],
-madda_obligatory:['#3f7dff','Madd Muttaṣil — 4 or 5','مدِ متصل — چار یا پانچ','A long vowel followed by a hamzah in the same word: stretch 4 or 5 counts.','حرفِ مد کے بعد اسی لفظ میں ہمزہ ہو تو چار یا پانچ حرکت کھینچیں۔'],
-madda_necessary:['#2a5bd7','Madd Lāzim — 6 counts','مدِ لازم — چھ حرکت','A long vowel followed by a doubled or silent letter: a full 6 counts.','حرفِ مد کے بعد مشدد یا ساکن حرف ہو تو پوری چھ حرکت کھینچنا لازم ہے۔'],
-qalaqah:['#ff8fb1','Qalqalah','قلقلہ','When ق ط ب ج د has a sukūn, release it with a slight bounce.','قطب جد کے حروف ساکن ہوں تو ہلکی سی جنبش کے ساتھ ادا کریں۔'],
-ghunnah:['#c38bff','Ghunnah','غنہ','A nasal sound held for 2 counts on a doubled nūn or mīm.','نون یا میم مشدد پر دو حرکت تک ناک میں آواز۔'],
-ikhafa:['#e6a6ff','Ikhfāʾ','اخفاء','Nūn sākinah or tanwīn before one of 15 letters: hidden, with ghunnah.','نون ساکن یا تنوین کے بعد پندرہ حروف میں سے کوئی ہو تو غنہ کے ساتھ چھپا کر پڑھیں۔'],
-ikhafa_shafawi:['#d98cf0','Ikhfāʾ Shafawī','اخفائے شفوی','Mīm sākinah before ب: hidden with ghunnah, lips lightly closed.','میم ساکن کے بعد ب ہو تو غنہ کے ساتھ ہلکا چھپا کر پڑھیں۔'],
-idgham_ghunnah:['#b07cff','Idghām with Ghunnah','ادغام مع الغنہ','Nūn sākinah or tanwīn merges into ي ن م و, with ghunnah.','نون ساکن یا تنوین ی ن م و میں غنہ کے ساتھ مل جاتی ہے۔'],
-idgham_wo_ghunnah:['#9aa0ff','Idghām without Ghunnah','ادغام بلا غنہ','Nūn sākinah or tanwīn merges fully into ل or ر, with no ghunnah.','نون ساکن یا تنوین ل یا ر میں بغیر غنہ کے مل جاتی ہے۔'],
-idgham_shafawi:['#c9a0ff','Idghām Shafawī','ادغامِ شفوی','Mīm sākinah merges into a following م, with ghunnah.','میم ساکن اگلی میم میں غنہ کے ساتھ مل جاتی ہے۔'],
-iqlab:['#f2b6ff','Iqlāb','اقلاب','Nūn sākinah or tanwīn before ب turns into a mīm sound, with ghunnah.','نون ساکن یا تنوین کے بعد ب ہو تو نون میم سے بدل جاتی ہے، غنہ کے ساتھ۔'],
-idgham_mutajanisayn:['#a8b4ff','Idghām Mutajānisayn','ادغام متجانسین','Two letters from the same point of articulation merge.','ایک ہی مخرج کے دو حرف آپس میں مل جاتے ہیں۔'],
-idgham_mutaqaribayn:['#b8c4ff','Idghām Mutaqāribayn','ادغام متقاربین','Two letters with close points of articulation merge.','قریب مخرج کے دو حرف آپس میں مل جاتے ہیں۔'],
-tafkhim:['#ff7a6b','Tafkhīm — heavy letter','تفخیم — پُر حرف','Read this letter heavy and full-mouthed, the back of the tongue raised.','یہ حرف پُر یعنی موٹا پڑھیں، منہ بھر کر اور زبان کی جڑ اٹھا کر۔'],
-tarqiq:['#b9a6ff','Tarqīq — light letter','ترقیق — باریک حرف','Read this letter light and thin.','یہ حرف باریک پڑھیں۔']};
+ham_wasl:['#9aaab0','Hamzat al-Waṣl','ہمزۂ وصل','Voiced only when you start from this word; when joining from before, it drops.','صرف اسی لفظ سے شروع کرنے پر پڑھا جاتا ہے، ملا کر پڑھیں تو گر جاتا ہے۔'],
+laam_shamsiyah:['#9aaab0','Lām Shamsiyyah','لامِ شمسی','The lām of “al” is silent; the next letter is doubled instead.','الف لام کا لام نہیں پڑھا جاتا، اگلا حرف مشدد ہو کر ادا ہوتا ہے۔'],
+slnt:['#9aaab0','Silent letter','خاموش حرف','Written but not pronounced.','لکھا جاتا ہے مگر پڑھا نہیں جاتا۔'],
+madda_normal:['#ffd166','Madd Ṭabīʿī — 2 counts','مدِ طبعی — دو حرکت','Hold the long vowel (ā, ī, ū) for exactly 2 counts.','حرفِ مد یعنی الف، واؤ یا یاء کو پوری دو حرکت تک کھینچیں۔'],
+madda_permissible:['#ffa24d','Madd Jāʾiz — 2, 4 or 6','مدِ جائز — دو، چار یا چھ','A permissible stretch of 2, 4 or 6 counts, as when you stop at the end of an ayah.','دو، چار یا چھ حرکت تک کھینچنا جائز ہے، جیسے آیت کے آخر پر وقف کرتے وقت۔'],
+madda_obligatory:['#ff6b4a','Madd Muttaṣil — 4 or 5','مدِ متصل — چار یا پانچ','A long vowel followed by a hamzah in the same word: stretch 4 or 5 counts.','حرفِ مد کے بعد اسی لفظ میں ہمزہ ہو تو چار یا پانچ حرکت کھینچیں۔'],
+madda_necessary:['#ff3d5a','Madd Lāzim — 6 counts','مدِ لازم — چھ حرکت','A long vowel followed by a doubled or silent letter: a full 6 counts.','حرفِ مد کے بعد مشدد یا ساکن حرف ہو تو پوری چھ حرکت کھینچنا لازم ہے۔'],
+qalaqah:['#3fb4ff','Qalqalah','قلقلہ','When ق ط ب ج د has a sukūn, release it with a slight bounce.','قطب جد کے حروف ساکن ہوں تو ہلکی سی جنبش کے ساتھ ادا کریں۔'],
+ghunnah:['#3ee07a','Ghunnah','غنہ','A nasal sound held for 2 counts on a doubled nūn or mīm.','نون یا میم مشدد پر دو حرکت تک ناک میں آواز۔'],
+ikhafa:['#2fd3a0','Ikhfāʾ','اخفاء','Nūn sākinah or tanwīn before one of 15 letters: hidden, with ghunnah.','نون ساکن یا تنوین کے بعد پندرہ حروف میں سے کوئی ہو تو غنہ کے ساتھ چھپا کر پڑھیں۔'],
+ikhafa_shafawi:['#6ee6b8','Ikhfāʾ Shafawī','اخفائے شفوی','Mīm sākinah before ب: hidden with ghunnah, lips lightly closed.','میم ساکن کے بعد ب ہو تو غنہ کے ساتھ ہلکا چھپا کر پڑھیں۔'],
+idgham_ghunnah:['#26c6da','Idghām with Ghunnah','ادغام مع الغنہ','Nūn sākinah or tanwīn merges into ي ن م و, with ghunnah.','نون ساکن یا تنوین ی ن م و میں غنہ کے ساتھ مل جاتی ہے۔'],
+idgham_wo_ghunnah:['#b0b8bc','Idghām without Ghunnah','ادغام بلا غنہ','Nūn sākinah or tanwīn merges fully into ل or ر, with no ghunnah.','نون ساکن یا تنوین ل یا ر میں بغیر غنہ کے مل جاتی ہے۔'],
+idgham_shafawi:['#4dd0e1','Idghām Shafawī','ادغامِ شفوی','Mīm sākinah merges into a following م, with ghunnah.','میم ساکن اگلی میم میں غنہ کے ساتھ مل جاتی ہے۔'],
+iqlab:['#9cf27a','Iqlāb','اقلاب','Nūn sākinah or tanwīn before ب turns into a mīm sound, with ghunnah.','نون ساکن یا تنوین کے بعد ب ہو تو نون میم سے بدل جاتی ہے، غنہ کے ساتھ۔'],
+idgham_mutajanisayn:['#b0b8bc','Idghām Mutajānisayn','ادغام متجانسین','Two letters from the same point of articulation merge.','ایک ہی مخرج کے دو حرف آپس میں مل جاتے ہیں۔'],
+idgham_mutaqaribayn:['#b0b8bc','Idghām Mutaqāribayn','ادغام متقاربین','Two letters with close points of articulation merge.','قریب مخرج کے دو حرف آپس میں مل جاتے ہیں۔'],
+tafkhim:['#9d8bff','Tafkhīm — heavy letter','تفخیم — پُر حرف','Read this letter heavy and full-mouthed, the back of the tongue raised.','یہ حرف پُر یعنی موٹا پڑھیں، منہ بھر کر اور زبان کی جڑ اٹھا کر۔'],
+tarqiq:['#c9bfff','Tarqīq — light letter','ترقیق — باریک حرف','Read this letter light and thin.','یہ حرف باریک پڑھیں۔']};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const VZ=[[/fire|burn|blaz|flame|kindle|hot|boil|anger|wrath/,'flare'],[/star|planet|moon|sky|constellation|heaven|horizon/,'orbit'],[/light|bright|sun|lamp|dawn|morning|shine|day|evening|night/,'arc'],[/mercy|love|womb|gentle|peace|refuge/,'embrace'],[/praise|thank|grat|joy|laugh|please/,'glow'],[/straight|stand|upright/,'straight'],[/path|way|guide|travel|journey|road|go\b|come/,'path'],[/water|rain|pour|sea|spring|drink|flow|river|bless|gift|give/,'shower'],[/creat|grow|plant|garden|nurtur|fruit|grain|olive|palm|fig|grape|pasture|live/,'rings'],[/worship|prostrat|humbl|pray|serve|obey/,'bow'],[/judg|weigh|repay|reward|measure|count|balance|just/,'scale'],[/own|rule|king|authorit|power|throne|might/,'reign'],[/scatter|astray|flee|lose|err|perish|destroy|crush/,'scatter'],[/high|raise|exalt|great|rise|name|honou?r|noble/,'rise'],[/gather|help|seek|return|near|meet|bring|one\b/,'converge']];
 let D=null,ROOTS=[],RI={};
@@ -306,7 +308,7 @@ const tchip=k=>`<button class="tc" data-k2="${k}" style="--c:${TR[k][0]}"><i></i
 const tiles=l=>`<span class="rl" lang="ar">${l.split(' ').map(x=>`<i>${esc(x)}</i>`).join('')}</span>`;
 const wtext=w=>w[0].map(x=>x[0]).join('');
 const wrules=w=>[...new Set(w[0].flatMap(x=>x[1]).map(i=>D.legend[i]))].filter(k=>TR[k]);
-const segHTML=w=>w[0].map(([t,r])=>{const k=r.map(i=>D.legend[i]).find(k=>k!=='tarqiq'&&TR[k]);return k&&s.tj?`<span style="color:${TR[k][0]}">${esc(t)}</span>`:esc(t)}).join('');
+const segHTML=w=>w[0].map(([t,r])=>{const k=r.map(i=>D.legend[i]).find(k=>k!=='tarqiq'&&TR[k]);return k&&s.tj?`<span class="tjc" style="--c:${TR[k][0]}">${esc(t)}</span>`:esc(t)}).join('');
 
 const AU=new Audio();AU.preload='none';let reciting=false;
 const pad=x=>String(x).padStart(3,'0');
@@ -322,7 +324,7 @@ function show(v){s.v=v;$('vList').hidden=v!=='list';$('vRead').hidden=v!=='read'
 function render(){
  document.body.dataset.l=s.l;
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==s.l));
- $('tjt').setAttribute('aria-pressed',s.tj);
+ $('tjt').setAttribute('aria-pressed',s.tj);document.body.classList.toggle('tjon',s.tj);
  if(!D)return;
  if(s.v==='list')renderList();else if(s.v==='read')renderRead();else renderRoot();
  save();
