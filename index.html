@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lafz · Juz Amma</title>
 <meta name="claude:search" content="A word-by-word study app for Juz Amma, the last 37 surahs of the Quran. Tap any Arabic word to see its English and Urdu meaning, its three-letter root and every other word from that root, and its tajweed rules with spoken explanations. Opens with a mushaf that fills the screen and opens onto a Juz Amma title page before the surah list. Dark night-sky style, similar to Quran word-by-word and Arabic root learning apps.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1a21">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;600&family=Cormorant+Garamond:wght@500;600&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
@@ -117,7 +123,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 
 <style>
 .wrap{max-width:900px;margin:0 auto;padding-top:20px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
 .sc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:72px}
 .sc:hover{border-color:var(--sky)}
 .sc i{font-style:normal;grid-row:span 2;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(255,143,177,.45);color:var(--rose);font-weight:600;font-size:14px}
@@ -410,6 +416,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{$('loading').textContent='Could not load the Juz Amma data. Please reload.'});
 render();
 
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 const intro=$('intro'),bk=$('bk');
 const endIntro=()=>{if(intro&&intro.isConnected)intro.remove()};
 if(!intro){}else if(still.matches)endIntro();else{
