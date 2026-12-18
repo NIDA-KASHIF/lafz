@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lafz · Juz Amma</title>
-<meta name="claude:search" content="A word-by-word study app for Juz Amma, the last 37 surahs of the Quran. Tap any Arabic word to see its English and Urdu meaning, its three-letter root and every other word from that root, and its tajweed rules with spoken explanations. Opens with a mushaf that fills the screen and opens onto a Juz Amma title page before the surah list. Dark night-sky style, similar to Quran word-by-word and Arabic root learning apps.">
+<meta name="claude:search" content="A word-by-word study app for Juz Amma, the last 37 surahs of the Quran. Tap any Arabic word to see its English and Urdu meaning, its three-letter root and every other word from that root, and its tajweed rules with spoken explanations, plus notes on the balāghah (rhetoric) of key ayat. Opens with a mushaf that fills the screen and opens onto a Juz Amma title page before the surah list. Dark night-sky style, similar to Quran word-by-word and Arabic root learning apps.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1a21">
 <meta name="mobile-web-app-capable" content="yes">
@@ -116,7 +116,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset
 <header class="band head">
   <div class="brand"><span class="lg0"><svg viewBox="0 0 100 110" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M18 102V50C18 30 37 17 50 6C63 17 82 30 82 50V102Z" stroke="rgba(134,201,255,.85)" stroke-width="1.6"/><path d="M25 102V53C25 36 40 25 50 15C60 25 75 36 75 53V102" stroke="rgba(255,143,177,.45)" stroke-width="1"/><path d="M56 34A12 12 0 1 0 56 56A9 9 0 1 1 56 34Z" fill="rgba(255,143,177,.9)"/><path d="M50 92C42 86 32 86 24 89V70C32 67 42 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 92C58 86 68 86 76 89V70C68 67 58 67 50 73Z" fill="rgba(243,234,216,.08)" stroke="#f3ead8" stroke-width="1.4"/><path d="M50 73V92M29 76C35 74 41 74 46 77M29 81C35 79 41 79 46 82M54 77C59 74 65 74 71 76M54 82C59 79 65 79 71 81" stroke="rgba(243,234,216,.55)" stroke-width="1"/><path d="M14 102H86" stroke="rgba(134,201,255,.5)" stroke-width="1"/></svg></span><span><b>LAFZ</b><small>by Nida Kashif</small></span><button class="shr" id="share" aria-label="Share Lafz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button></div>
   <h1>Juz Amma, word by word <b lang="ar">جُزْءُ عَمَّ</b></h1>
-  <p>37 surahs, 564 ayat, 2,308 words. Tap any word for its meaning, its root and its tajweed. <span class="ur" lang="ur">ہر لفظ پر ٹیپ کریں — معنی، مادہ اور تجوید۔</span></p>
+  <p>37 surahs, 564 ayat, 2,308 words. Tap any word for its meaning, its root and its tajweed, and discover the balāghah of each ayah. <span class="ur" lang="ur">ہر لفظ پر ٹیپ کریں — معنی، مادہ اور تجوید۔</span></p>
   <div class="ctl">
     <div class="seg" id="lang" role="group" aria-label="Language"><button data-l="both">Both</button><button data-l="en">English</button><button data-l="ur" lang="ur">اردو</button></div>
     <button class="tog" id="tjt" aria-pressed="true">Tajweed colours</button>
@@ -182,6 +182,13 @@ body.tjon .w{opacity:.62}body.tjon .w.on{opacity:1}
 .tc .ur{font-size:14px;line-height:1.9}body[data-l=both] .tc .ur{display:none}
 .tc[aria-pressed=true]{background:color-mix(in srgb,var(--c) 24%,transparent)}
 .tje{margin:10px 0 0;font-size:15px}.tje:empty{display:none}.tje span{display:block}.tje .ur{font-size:15px;line-height:2.3}
+.tabs button.bl{position:relative}.tabs button.bl::after{content:'';position:absolute;top:2px;right:4px;width:8px;height:8px;border-radius:50%;background:#e6c36a;box-shadow:0 0 6px rgba(230,195,106,.8)}
+.blk{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.bn{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(230,195,106,.07);border:1px solid rgba(230,195,106,.32)}
+.bn b{display:block;font-size:13px;font-weight:600;color:#e6c36a}
+.bn p{margin:4px 0 0;font-size:15px}.bn p.ur{line-height:2.3}
+.gold{border-color:rgba(230,195,106,.5);background:rgba(230,195,106,.1);color:#e6c36a}
+.rfs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rfs button{min-height:36px;border:1px solid rgba(230,195,106,.4);background:none;color:#e6c36a;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600}
 .ro{display:grid;gap:8px}
 .ri{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
 .ri:hover{border-color:var(--sky)}
@@ -235,6 +242,11 @@ body.tjon .w{opacity:.62}body.tjon .w.on{opacity:1}
   <p>Every rule marked in Juz Amma. Tap Listen to hear it explained. <span class="ur" lang="ur">ہر قاعدہ سننے کے لیے Listen دبائیں۔</span></p>
   <div class="grid" id="legend"></div>
 </section>
+<section class="band idx">
+  <h2>Balāghah in Juz Amma</h2>
+  <p>The eloquence of the Quran: oaths, questions, images and contrasts. A gold dot on an ayah number means it has a note. Tap a reference to open it. <span class="ur" lang="ur">قرآن کی بلاغت — سنہری نقطے والی آیت میں نوٹ موجود ہے۔</span></p>
+  <div class="grid" id="blist"></div>
+</section>
 <div class="band foot">
   <p><b>Sources.</b> This is a free, non-commercial study app. Word meanings and Urdu word meanings are drafts for review.</p>
   <ul>
@@ -243,6 +255,7 @@ body.tjon .w{opacity:.62}body.tjon .w.on{opacity:1}
     <li>Roots: <a href="https://corpus.quran.com">Quranic Arabic Corpus</a> (Kais Dukes, University of Leeds; GNU GPL, non-commercial), via mustafa0x/quran-morphology.</li>
     <li>Ayah translations (English and Urdu): <a href="https://quranenc.com">QuranEnc.com</a>, via the quran-cloud package (CC BY 4.0), shown unmodified.</li>
     <li>Urdu word meanings and root meanings: written for Lafz, awaiting scholarly review.</li>
+    <li>Balāghah notes: written for Lafz from classical tafsīr and balāghah points, awaiting scholarly review.</li>
     <li>Recitation: Sheikh Mishary Rashid Alafasy, streamed from cdn.islamic.network. Word pronunciation audio: Quran.com.</li>
   </ul>
   <p>Recitation plays once the app is on its own website; this preview blocks outside audio. Spoken explanations use your device's own voice, which works in a browser such as Chrome.</p>
@@ -276,6 +289,110 @@ tafkhim:['#9d8bff','Tafkhīm — heavy letter','تفخیم — پُر حرف','R
 tarqiq:['#c9bfff','Tarqīq — light letter','ترقیق — باریک حرف','Read this letter light and thin.','یہ حرف باریک پڑھیں۔']};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const VZ=[[/fire|burn|blaz|flame|kindle|hot|boil|anger|wrath/,'flare'],[/star|planet|moon|sky|constellation|heaven|horizon/,'orbit'],[/light|bright|sun|lamp|dawn|morning|shine|day|evening|night/,'arc'],[/mercy|love|womb|gentle|peace|refuge/,'embrace'],[/praise|thank|grat|joy|laugh|please/,'glow'],[/straight|stand|upright/,'straight'],[/path|way|guide|travel|journey|road|go\b|come/,'path'],[/water|rain|pour|sea|spring|drink|flow|river|bless|gift|give/,'shower'],[/creat|grow|plant|garden|nurtur|fruit|grain|olive|palm|fig|grape|pasture|live/,'rings'],[/worship|prostrat|humbl|pray|serve|obey/,'bow'],[/judg|weigh|repay|reward|measure|count|balance|just/,'scale'],[/own|rule|king|authorit|power|throne|might/,'reign'],[/scatter|astray|flee|lose|err|perish|destroy|crush/,'scatter'],[/high|raise|exalt|great|rise|name|honou?r|noble/,'rise'],[/gather|help|seek|return|near|meet|bring|one\b/,'converge']];
+const TB={
+qasam:['#e6c36a','Qasam — oath','قسم','Allah swears by His creation to draw attention to what follows and show its importance.','اللہ اپنی مخلوق کی قسم کھا کر آگے آنے والی بات کی اہمیت کی طرف توجہ دلاتا ہے۔'],
+istifham:['#e6c36a','Istifhām — rhetorical question','استفہام','A question asked not for an answer, but to affirm, rebuke, magnify or make the listener reflect.','ایسا سوال جو جواب کے لیے نہیں بلکہ تصدیق، تنبیہ، عظمت یا غور و فکر کے لیے کیا جائے۔'],
+tashbih:['#e6c36a','Tashbīh — simile','تشبیہ','One thing is likened to another to make an unseen reality vivid.','ایک چیز کو دوسری سے تشبیہ دے کر ان دیکھی حقیقت کو واضح کیا جاتا ہے۔'],
+istiarah:['#e6c36a','Istiʿārah — metaphor','استعارہ','A word is borrowed from its usual meaning to paint a picture, without saying “like”.','لفظ کو اس کے عام معنی سے ہٹا کر تصویر کشی کی جاتی ہے، “کی طرح” کہے بغیر۔'],
+kinayah:['#e6c36a','Kināyah — allusion','کنایہ','An idea is expressed indirectly, through something closely tied to it.','بات براہِ راست کہنے کے بجائے اس سے جڑی چیز کے ذریعے کہی جاتی ہے۔'],
+tibaq:['#e6c36a','Ṭibāq — contrast','طباق','Opposites are placed side by side, so each makes the other clearer.','متضاد الفاظ ساتھ لائے جاتے ہیں تاکہ ہر ایک دوسرے کو واضح کرے۔'],
+muqabalah:['#e6c36a','Muqābalah — parallel contrast','مقابلہ','Two or more ideas are set against their opposites in matching order.','دو یا زیادہ باتیں ان کے مقابل باتوں کے ساتھ اسی ترتیب میں رکھی جاتی ہیں۔'],
+tikrar:['#e6c36a','Tikrār — repetition','تکرار','Words are repeated to emphasise, warn or leave a lasting impression.','تاکید، تنبیہ یا گہرا اثر چھوڑنے کے لیے الفاظ دہرائے جاتے ہیں۔'],
+taqdim:['#e6c36a','Taqdīm — fronting for emphasis','تقدیم و تاخیر','A word comes earlier than its usual place, to emphasise or restrict the meaning.','لفظ کو اس کی عام جگہ سے پہلے لا کر زور یا حصر پیدا کیا جاتا ہے۔'],
+hasr:['#e6c36a','Ḥaṣr — restriction','حصر','The structure limits a quality to one thing alone.','جملے کی بناوٹ کسی صفت کو صرف ایک چیز تک محدود کر دیتی ہے۔'],
+tawkid:['#e6c36a','Tawkīd — emphasis','تاکید','Particles like inna and la-, or a repeated verbal noun, strengthen a statement.','اِنّ اور لام جیسے حروف، یا مصدر کی تکرار، بات کو مضبوط کرتے ہیں۔'],
+iltifat:['#e6c36a','Iltifāt — shift of address','التفات','The speech turns, e.g. from “he” to “you”, to stir the listener.','کلام کا رخ بدل جاتا ہے، جیسے غائب سے مخاطب کی طرف، تاکہ سننے والا چونک جائے۔'],
+ijaz:['#e6c36a','Ījāz & Ḥadhf — concision','ایجاز و حذف','Much meaning in few words, or a word left unsaid because the meaning is clear.','کم الفاظ میں زیادہ معنی، یا کوئی لفظ حذف کیونکہ معنی واضح ہے۔'],
+tadarruj:['#e6c36a','Tadarruj — gradation','تدرّج','Things are ordered step by step, rising or narrowing, to build meaning.','چیزیں درجہ بدرجہ ترتیب دی جاتی ہیں تاکہ معنی بتدریج گہرا ہو۔'],
+mubalagha:['#e6c36a','Ṣīghat al-Mubālaghah — intensive form','صیغۂ مبالغہ','A word pattern meaning “doing it again and again, a great deal”.','ایسا وزن جو بار بار اور بہت زیادہ کرنے پر دلالت کرے۔'],
+tamanni:['#e6c36a','Tamannī — wish','تمنّی','A wish for the impossible, showing deep regret.','ناممکن کی آرزو، جو گہری حسرت ظاہر کرتی ہے۔'],
+saj:['#e6c36a','Sajʿ — rhymed endings','سجع','Ayat end on matching sounds, giving a rhythm that moves the heart.','آیات ایک جیسی آواز پر ختم ہوتی ہیں، جس سے دل کو چھونے والا آہنگ پیدا ہوتا ہے۔'],
+lafz:['#e6c36a','Precise word choice','لفظ کا انتخاب','One word or particle chosen with care, where another would change the meaning.','ایک لفظ یا حرف کا سوچا سمجھا انتخاب، جہاں دوسرا لفظ معنی بدل دیتا۔']};
+const BL=[
+[78,1,'istifham','“About what are they asking one another?” The question magnifies the news before it is even named.','“وہ آپس میں کس چیز کے بارے میں پوچھ رہے ہیں؟” خبر کا نام آنے سے پہلے ہی سوال اس کی عظمت بڑھاتا ہے۔'],
+[78,6,'istifham','“Have We not made the earth a resting place?” A question that makes the listener admit what is plain (istifhām taqrīrī).','“کیا ہم نے زمین کو بچھونا نہیں بنایا؟” ایسا سوال جو سننے والے سے واضح حقیقت کا اقرار کرواتا ہے (استفہامِ تقریری)۔'],
+[78,7,'tashbih','Mountains are called “pegs”: like tent pegs, they hold the earth firm. The “like” is left out (tashbīh balīgh).','پہاڑوں کو “میخیں” کہا گیا: خیمے کی میخوں کی طرح زمین کو تھامے ہوئے۔ “کی طرح” حذف ہے (تشبیہِ بلیغ)۔'],
+[78,10,'istiarah','The night is a “garment” that covers and rests us, as clothing wraps the body.','رات کو “لباس” کہا گیا جو ہمیں ڈھانپتی اور سکون دیتی ہے، جیسے کپڑا جسم کو ڈھانپتا ہے۔'],
+[78,13,'tashbih','The sun is “a blazing lamp”: light and heat in a single image.','سورج کو “دہکتا چراغ” کہا گیا: روشنی اور حرارت ایک ہی تصویر میں۔'],
+[78,20,'tashbih','The moving mountains “become a mirage”: what seemed most solid turns into illusion.','چلائے گئے پہاڑ “سراب” بن جائیں گے: جو سب سے مضبوط لگتا تھا، دھوکا بن جائے گا۔'],
+[78,40,'tamanni','“O, I wish I were dust!” The disbeliever wishes for the impossible: a picture of utter regret.','“اے کاش میں مٹی ہوتا!” کافر ناممکن کی آرزو کرتا ہے: شدید حسرت کی تصویر۔'],
+[79,1,'qasam','The surah opens with five oaths by angels at their work, building awe before the message.','سورت کام کرتے فرشتوں کی پانچ قسموں سے شروع ہوتی ہے، جو پیغام سے پہلے ہیبت پیدا کرتی ہیں۔'],
+[79,2,'tibaq','“Pulling out harshly” (1) and “drawing out gently” (2) side by side: many mufassirūn see the souls of the wicked and the righteous.','“سختی سے کھینچنا” (۱) اور “نرمی سے نکالنا” (۲) ساتھ ساتھ: کئی مفسرین کے نزدیک بدکار اور نیک لوگوں کی روحیں۔'],
+[79,27,'istifham','“Are you harder to create, or the sky?” A question that rebukes doubt about the resurrection.','“کیا تمہیں پیدا کرنا زیادہ مشکل ہے یا آسمان کو؟” یہ سوال دوبارہ اٹھائے جانے کے انکار پر تنبیہ ہے۔'],
+[79,37,'muqabalah','“As for him who transgressed…” (37–39) and “as for him who feared…” (40–41): two paths and two ends, in matching order.','“رہا وہ جس نے سرکشی کی…” (۳۷–۳۹) اور “رہا وہ جو ڈرا…” (۴۰–۴۱): دو راستے، دو انجام، ایک ہی ترتیب میں۔'],
+[80,1,'iltifat','“He frowned and turned away” is said gently, in the third person; then (v. 3) the speech turns to address the Prophet ﷺ directly.','“تیوری چڑھائی اور منہ پھیرا” غائب کے صیغے میں نرمی سے کہا گیا؛ پھر (آیت ۳) کلام براہِ راست نبی ﷺ سے مخاطب ہو جاتا ہے۔'],
+[80,34,'tadarruj','A person flees from his brother, then mother and father, then wife and children: rising towards those closest to the heart.','آدمی بھائی سے، پھر ماں باپ سے، پھر بیوی بچوں سے بھاگے گا: دل کے قریب ترین رشتوں کی طرف بڑھتی ترتیب۔'],
+[80,38,'muqabalah','Bright, laughing faces (38–39) are set against dusty, darkened faces (40–41).','روشن، ہنستے چہرے (۳۸–۳۹) گرد آلود، سیاہ چہروں (۴۰–۴۱) کے مقابل رکھے گئے۔'],
+[81,1,'tikrar','“When…” opens twelve ayat in a row, building suspense; the answer comes only in verse 14: “a soul will know what it has brought.”','“جب…” مسلسل بارہ آیات کے شروع میں آتا ہے اور تجسس بڑھاتا ہے؛ جواب آیت ۱۴ میں آتا ہے: “ہر جان جان لے گی جو وہ لائی۔”'],
+[81,18,'istiarah','“The dawn when it breathes”: the morning is pictured as a living being taking its first breath.','“صبح جب سانس لے”: صبح کو ایک زندہ وجود کی طرح دکھایا گیا جو پہلی سانس لیتا ہے۔'],
+[82,6,'istifham','“What has deceived you about your Lord, the Most Generous?” A gentle rebuke; naming His generosity makes the ingratitude starker.','“تجھے اپنے کریم رب کے بارے میں کس چیز نے دھوکے میں ڈالا؟” نرم تنبیہ؛ “کریم” کا ذکر ناشکری کو اور نمایاں کرتا ہے۔'],
+[82,13,'muqabalah','“The righteous will be in bliss” and (v. 14) “the wicked in Hellfire”: the same structure, opposite ends, each sealed with inna and la-.','“نیک لوگ نعمتوں میں ہوں گے” اور (آیت ۱۴) “بدکار دوزخ میں”: ایک جیسی بناوٹ، الٹ انجام، دونوں اِنّ اور لام سے مؤکد۔'],
+[83,14,'istiarah','“A stain has covered their hearts”: sin pictured as rust that dulls a mirror.','“ان کے دلوں پر زنگ چڑھ گیا”: گناہ کو اس زنگ کی طرح دکھایا گیا جو آئینے کو دھندلا کر دیتا ہے۔'],
+[83,15,'kinayah','“Screened from their Lord on that Day”: being veiled from Allah is named as the deepest loss.','“اس دن اپنے رب سے اوٹ میں”: اللہ سے محروم رہنے کو سب سے بڑا خسارہ بتایا گیا۔'],
+[84,6,'tawkid','“Labouring towards your Lord with labour (kadḥan)”: the verb is followed by its own noun, stressing real, continuous effort.','“اپنے رب کی طرف محنت کرنے والا، سخت محنت”: فعل کے بعد اسی کا مصدر لا کر مسلسل، حقیقی کوشش پر زور دیا گیا۔'],
+[84,7,'muqabalah','The record given in the right hand (7–9) is set against the record given behind the back (10–12).','داہنے ہاتھ میں اعمال نامہ (۷–۹) بمقابلہ پیٹھ کے پیچھے سے اعمال نامہ (۱۰–۱۲)۔'],
+[85,1,'qasam','Oaths by the sky of constellations, the Promised Day, the witness and the witnessed — then the story of the people of the trench.','برجوں والے آسمان، وعدے کے دن، حاضر ہونے والے اور جس کے پاس حاضر ہوا جائے، ان کی قسمیں — پھر خندق والوں کا واقعہ۔'],
+[86,2,'istifham','“And what will make you know what the night-comer is?” The question lifts it up before the answer: “the piercing star.”','“اور تجھے کیا معلوم کہ رات کو آنے والا کیا ہے؟” جواب “چمکتا ستارہ” سے پہلے سوال اس کی عظمت بڑھاتا ہے۔'],
+[86,15,'muqabalah','“They are plotting a plot, and I am planning a plan”: their scheme is answered in the same words, but Allah’s plan prevails.','“وہ چال چل رہے ہیں، اور میں تدبیر کر رہا ہوں”: ان کی چال کا جواب انہی الفاظ میں، مگر غالب اللہ کی تدبیر ہے۔'],
+[87,10,'muqabalah','“The one who fears will take heed” (10) and “the most wretched will avoid it” (11).','“جو ڈرتا ہے وہ نصیحت حاصل کرے گا” (۱۰) اور “بدبخت اس سے بچے گا” (۱۱)۔'],
+[88,8,'muqabalah','Joyful faces (8–16) answer the humbled, exhausted faces (2–7).','تر و تازہ چہرے (۸–۱۶) ذلیل، تھکے چہروں (۲–۷) کے مقابل۔'],
+[88,17,'istifham','“Do they not look at the camels, how they are created?” Four questions — camel, sky, mountains, earth — lead the eye across the whole landscape.','“کیا وہ اونٹوں کو نہیں دیکھتے کہ کیسے پیدا کیے گئے؟” چار سوال — اونٹ، آسمان، پہاڑ، زمین — نظر کو پورے منظر پر لے جاتے ہیں۔'],
+[89,1,'qasam','Oaths by the dawn, ten nights, the even and the odd, and the departing night.','فجر، دس راتوں، جفت اور طاق، اور جاتی رات کی قسمیں۔'],
+[89,5,'istifham','“Is there in that an oath for one with understanding?” The question invites the thoughtful to weigh these oaths.','“کیا اس میں عقل والے کے لیے کوئی قسم ہے؟” سوال سمجھ دار کو ان قسموں پر غور کی دعوت دیتا ہے۔'],
+[89,15,'muqabalah','Honour and blessing (15) against restricted provision (16): man misreads both as signs of Allah’s love or contempt.','عزت و نعمت (۱۵) بمقابلہ تنگ روزی (۱۶): انسان دونوں کو اللہ کی محبت یا ناراضی سمجھ بیٹھتا ہے۔'],
+[89,22,'tikrar','“Rank upon rank” (ṣaffan ṣaffā): the repeated word shows row after row of angels.','“صف در صف” (صَفًّا صَفًّا): لفظ کی تکرار فرشتوں کی قطار در قطار صفیں دکھاتی ہے۔'],
+[90,10,'istiarah','“We showed him the two highways”: good and evil pictured as two clear, raised roads.','“ہم نے اسے دونوں راستے دکھا دیے”: نیکی اور بدی کو دو واضح اونچے راستوں کی صورت دکھایا گیا۔'],
+[90,11,'istiarah','Doing good is called “the steep path”: a climb that takes real effort.','نیکی کو “گھاٹی” کہا گیا: ایسی چڑھائی جس میں حقیقی محنت لگتی ہے۔'],
+[91,1,'qasam','Eleven oaths in a row — the longest chain of oaths in the Quran — before the answer in verse 9.','مسلسل گیارہ قسمیں — قرآن میں قسموں کا سب سے لمبا سلسلہ — پھر آیت ۹ میں جواب۔'],
+[91,3,'tibaq','Sun and moon, day and night, sky and earth: the oaths come in contrasting pairs.','سورج اور چاند، دن اور رات، آسمان اور زمین: قسمیں متضاد جوڑوں میں آتی ہیں۔'],
+[91,8,'tibaq','“Its wickedness and its righteousness”: fujūr and taqwā side by side within the same soul.','“اس کی بدی اور اس کی پرہیزگاری”: فجور اور تقویٰ ایک ہی نفس میں ساتھ ساتھ۔'],
+[91,9,'muqabalah','“He has succeeded who purifies it” (9) and “he has failed who buries it” (10): success and failure in matching lines.','“کامیاب ہوا جس نے اسے پاک کیا” (۹) اور “نامراد ہوا جس نے اسے دبا دیا” (۱۰): کامیابی اور ناکامی ایک جیسے جملوں میں۔'],
+[91,15,'saj','All fifteen ayat end on “-hā”, giving the surah one long, flowing rhyme.','سورت کی پندرہ کی پندرہ آیات “ـہا” پر ختم ہوتی ہیں، جو ایک مسلسل آہنگ پیدا کرتی ہیں۔'],
+[92,1,'tibaq','The night that covers and the day that shines; then (v. 3) male and female: opposites side by side.','ڈھانپتی رات اور روشن دن؛ پھر (آیت ۳) نر اور مادہ: متضاد چیزیں ساتھ ساتھ۔'],
+[92,5,'muqabalah','Three against three: gave, feared, believed (5–6) against withheld, felt free of need, denied (8–9) — and ease against hardship (7, 10).','تین کے مقابلے میں تین: دیا، ڈرا، تصدیق کی (۵–۶) بمقابلہ بخل کیا، بے پروا ہوا، جھٹلایا (۸–۹) — اور آسانی بمقابلہ مشکل (۷، ۱۰)۔'],
+[93,1,'qasam','Oaths by the bright morning and the still night: light after darkness, like ease after hardship.','چاشت کی روشنی اور ٹھہری رات کی قسم: اندھیرے کے بعد روشنی، جیسے مشکل کے بعد آسانی۔'],
+[93,3,'ijaz','“Your Lord has not forsaken you, nor is He displeased”: the Arabic says qalā without “you” — the word of displeasure is not even joined to the Prophet ﷺ.','“آپ کے رب نے آپ کو نہیں چھوڑا اور نہ ناراض ہوا”: عربی میں “قَلیٰ” کے ساتھ “آپ” نہیں کہا گیا — ناراضی کا لفظ نبی ﷺ سے جوڑا ہی نہیں گیا۔'],
+[93,6,'istifham','“Did He not find you an orphan and give shelter?” Three questions recall three favours (6–8).','“کیا اس نے آپ کو یتیم نہیں پایا پھر ٹھکانا دیا؟” تین سوال تین احسانات یاد دلاتے ہیں (۶–۸)۔'],
+[93,9,'muqabalah','Three favours (6–8) are answered by three duties (9–11): the orphan, the one who asks, and speaking of Allah’s blessing.','تین احسانات (۶–۸) کے جواب میں تین ذمہ داریاں (۹–۱۱): یتیم، سوال کرنے والا، اور اللہ کی نعمت کا بیان۔'],
+[94,1,'istifham','“Did We not expand your breast?” The question affirms the gift with warmth.','“کیا ہم نے آپ کا سینہ نہیں کھولا؟” سوال محبت کے ساتھ احسان کی تصدیق کرتا ہے۔'],
+[94,5,'tikrar','“With hardship comes ease” is said twice. “The hardship” is definite (the same one), “ease” is indefinite (new each time): one hardship, two eases.','“مشکل کے ساتھ آسانی ہے” دو بار کہا گیا۔ “العسر” معرفہ (وہی ایک مشکل) اور “یسر” نکرہ (ہر بار نئی آسانی): ایک مشکل، دو آسانیاں۔'],
+[95,1,'qasam','Oaths by the fig, the olive, Mount Sinai and the secure city: places tied to the story of prophethood.','انجیر، زیتون، طورِ سینا اور امن والے شہر کی قسم: وہ مقامات جو نبوت کی تاریخ سے جڑے ہیں۔'],
+[95,4,'muqabalah','“The best of moulds” (4) against “the lowest of the low” (5): the height and the fall of man.','“بہترین ساخت” (۴) بمقابلہ “نیچوں میں سب سے نیچا” (۵): انسان کی بلندی اور پستی۔'],
+[96,15,'kinayah','“We will drag him by the forelock”: seizing the forelock is an image of total humiliation.','“ہم اسے پیشانی کے بالوں سے گھسیٹیں گے”: پیشانی کے بال پکڑنا مکمل ذلت کا کنایہ ہے۔'],
+[96,16,'istiarah','“A lying, sinful forelock”: the forelock, where decisions are made, is described by its owner’s sins.','“جھوٹی، خطاکار پیشانی”: پیشانی، جہاں فیصلے ہوتے ہیں، اپنے مالک کے گناہوں سے موصوف کی گئی۔'],
+[97,1,'ijaz','“Indeed, We sent it down”: the Quran is not named, yet it is clear; its greatness needs no name.','“بے شک ہم نے اسے نازل کیا”: قرآن کا نام نہیں لیا گیا مگر بات واضح ہے؛ اس کی عظمت نام کی محتاج نہیں۔'],
+[97,2,'istifham','“And what will make you know what the Night of Power is?” The question lifts the night before describing it.','“اور تجھے کیا معلوم کہ شبِ قدر کیا ہے؟” بیان سے پہلے سوال اس رات کی شان بڑھاتا ہے۔'],
+[97,3,'tikrar','“The Night of Power” is named in three ayat in a row instead of “it”: the repetition honours it.','“لیلۃ القدر” مسلسل تین آیات میں نام سے آیا، ضمیر کے بجائے: یہ تکرار اس کی تعظیم ہے۔'],
+[98,7,'muqabalah','“The best of creatures” (7) answers “the worst of creatures” (6).','“بہترین مخلوق” (۷) بمقابلہ “بدترین مخلوق” (۶)۔'],
+[99,7,'muqabalah','“An atom’s weight of good” (7) against “an atom’s weight of evil” (8): nothing is too small to count.','“ذرہ برابر نیکی” (۷) بمقابلہ “ذرہ برابر برائی” (۸): کوئی چیز اتنی چھوٹی نہیں کہ شمار نہ ہو۔'],
+[100,1,'qasam','Oaths by charging war-horses — panting, striking sparks, raiding at dawn: a scene full of sound and motion.','حملہ آور گھوڑوں کی قسمیں — ہانپتے، چنگاریاں اڑاتے، صبح سویرے یلغار کرتے: آواز اور حرکت سے بھرا منظر۔'],
+[100,6,'taqdim','“To his Lord, man is ungrateful”: “to his Lord” comes first, stressing whom he is ungrateful to; inna and la- add emphasis.','“اپنے رب کا انسان ناشکرا ہے”: “لربّہ” پہلے لایا گیا تاکہ واضح ہو کس کی ناشکری ہے؛ اِنّ اور لام مزید تاکید کرتے ہیں۔'],
+[101,1,'tikrar','“The Striking Calamity! What is the Striking Calamity?” The name is repeated and questioned to fill the heart with awe.','“کھڑکھڑانے والی! کیا ہے کھڑکھڑانے والی؟” نام کی تکرار اور سوال دل کو ہیبت سے بھر دیتا ہے۔'],
+[101,4,'tashbih','People “like scattered moths”: confused, weak, flying in every direction.','لوگ “بکھرے پروانوں کی طرح”: حیران، کمزور، ہر طرف اڑتے ہوئے۔'],
+[101,5,'tashbih','Mountains “like fluffed-up wool”: the strongest things become the lightest.','پہاڑ “دھنکی ہوئی اون کی طرح”: سب سے مضبوط چیزیں سب سے ہلکی ہو جائیں گی۔'],
+[101,6,'muqabalah','Heavy scales (6–7) against light scales (8–9).','بھاری پلڑے (۶–۷) بمقابلہ ہلکے پلڑے (۸–۹)۔'],
+[102,3,'tikrar','“Nay! You will come to know. Then nay! You will come to know.” A repeated warning, the second firmer than the first.','“ہرگز نہیں! تم جان لو گے۔ پھر ہرگز نہیں! تم جان لو گے۔” دہرائی گئی تنبیہ، دوسری پہلی سے زیادہ سخت۔'],
+[102,5,'tadarruj','“Knowledge of certainty” (5), then “the eye of certainty” (7): from knowing to seeing.','“علم الیقین” (۵)، پھر “عین الیقین” (۷): جاننے سے دیکھنے تک۔'],
+[103,2,'hasr','“Mankind is in loss — except…” The exception limits success to four qualities: faith, good deeds, urging truth, urging patience.','“انسان خسارے میں ہے — سوائے…” استثنا کامیابی کو چار صفات تک محدود کرتا ہے: ایمان، نیک عمل، حق کی تلقین، صبر کی تلقین۔'],
+[104,1,'mubalagha','Humazah and lumazah are intensive forms: not one who slanders once, but one who does it as a habit.','“ہُمَزہ” اور “لُمَزہ” صیغۂ مبالغہ ہیں: ایک بار نہیں، بلکہ عادتاً طعنہ دینے والا۔'],
+[104,5,'istifham','“And what will make you know what the Crusher is?” A question that deepens the dread.','“اور تجھے کیا معلوم کہ حُطمہ کیا ہے؟” ہیبت بڑھانے والا سوال۔'],
+[105,1,'istifham','“Have you not seen how your Lord dealt with the companions of the elephant?” Affirming an event all of Makkah knew.','“کیا تم نے نہیں دیکھا کہ تیرے رب نے ہاتھی والوں کے ساتھ کیا کیا؟” ایسے واقعے کی تصدیق جو سارا مکہ جانتا تھا۔'],
+[105,5,'tashbih','“Like eaten-up straw”: a mighty army reduced to chewed husks.','“کھائے ہوئے بھوسے کی طرح”: طاقتور لشکر چبائے ہوئے بھوسے میں بدل گیا۔'],
+[107,1,'istifham','“Have you seen the one who denies the Recompense?” A question of wonder, then the surprising sign: he pushes the orphan away.','“کیا تم نے اسے دیکھا جو جزا کو جھٹلاتا ہے؟” تعجب کا سوال، پھر حیران کن نشانی: وہ یتیم کو دھکے دیتا ہے۔'],
+[107,5,'lafz','“Heedless of their prayer” (ʿan), not “in their prayer” (fī): the warning is for neglecting prayer, not for a slip within it.','“اپنی نماز سے غافل” (عَن)، “نماز میں” (فِی) نہیں: وعید نماز سے لاپروائی پر ہے، نماز کے اندر بھول چوک پر نہیں۔'],
+[108,1,'tawkid','“Indeed, We have given you al-Kawthar”: inna and the majestic “We” show the size of the gift; the past tense shows it is already given.','“بے شک ہم نے آپ کو کوثر عطا کیا”: اِنّ اور “ہم” عطا کی عظمت ظاہر کرتے ہیں؛ ماضی کا صیغہ بتاتا ہے کہ یہ عطا ہو چکی۔'],
+[108,3,'hasr','“Indeed, your enemy — he is the one cut off”: the pronoun huwa limits being cut off to the enemy alone.','“بے شک آپ کا دشمن — وہی بے نام و نشان ہے”: ضمیر “ہُوَ” یہ صفت صرف دشمن تک محدود کرتی ہے۔'],
+[109,2,'tikrar','“I do not worship what you worship…” The denial is repeated in different forms, closing every door to compromise.','“میں اس کی عبادت نہیں کرتا جس کی تم کرتے ہو…” انکار مختلف انداز میں دہرایا گیا، سمجھوتے کا ہر دروازہ بند کرتے ہوئے۔'],
+[109,6,'taqdim','“For you your religion, and for me mine”: “for you” and “for me” come first, drawing a clear line.','“تمہارے لیے تمہارا دین، میرے لیے میرا دین”: “لکم” اور “لی” پہلے لا کر واضح حد کھینچی گئی۔'],
+[111,1,'kinayah','“Perish the two hands of Abu Lahab”: the hands stand for the whole person and all he does.','“ابو لہب کے دونوں ہاتھ ٹوٹ گئے”: ہاتھ پورے شخص اور اس کے سارے اعمال کی جگہ بولے گئے۔'],
+[111,4,'kinayah','“Carrier of firewood”: many mufassirūn read it as spreading slander that kindles fire between people; ḥammālah is also an intensive form.','“لکڑیاں اٹھانے والی”: کئی مفسرین کے نزدیک چغلی کا کنایہ جو لوگوں میں آگ بھڑکاتی ہے؛ “حمّالہ” صیغۂ مبالغہ بھی ہے۔'],
+[112,1,'lafz','Aḥad, not wāḥid: One in a way that admits no second and no parts.','“اَحَد”، “واحد” نہیں: ایسا ایک جس کا نہ کوئی دوسرا ہے نہ کوئی حصہ۔'],
+[112,2,'hasr','“Allah, the Eternal Refuge”: both words are definite, so this quality belongs to Him alone.','“اللہ ہی بے نیاز ہے”: دونوں حصے معرفہ ہیں، اس لیے یہ صفت صرف اسی کے لیے خاص ہے۔'],
+[112,3,'ijaz','“He neither begets nor is begotten”: two short negations answer every false belief about Him.','“نہ اس نے جنا نہ وہ جنا گیا”: دو مختصر نفی کے جملے اس کے بارے میں ہر غلط عقیدے کا جواب ہیں۔'],
+[113,2,'tadarruj','“From the evil of all He created” (2), then three particular evils (3–5): first general, then specific.','“اس کی ساری مخلوق کے شر سے” (۲)، پھر تین خاص شر (۳–۵): پہلے عام، پھر خاص۔'],
+[114,1,'tikrar','“The people” is repeated instead of “them”, and the names rise: Lord of the people, King of the people, God of the people.','“الناس” ضمیر کے بجائے بار بار آیا، اور صفات بلند ہوتی جاتی ہیں: لوگوں کا رب، لوگوں کا بادشاہ، لوگوں کا معبود۔']];
+
+const BLM={};BL.forEach(b=>(BLM[b[0]+':'+b[1]]=BLM[b[0]+':'+b[1]]||[]).push(b));
 let D=null,ROOTS=[],RI={};
 let s={v:'list',n:78,a:0,w:0,l:'both',tj:true,r:null};
 try{const v=JSON.parse(localStorage.getItem('lafz-juz30')||'null');if(v)s=Object.assign(s,v)}catch(e){}
@@ -357,7 +474,7 @@ function renderList(){
 function renderRead(){
  const S=D.surahs[s.n-78],A=S.a[s.a],ws=A.w,n=ws.length,sum=s.w>=n;
  $('stitle').innerHTML=`${esc(S.tr)}<b lang="ar">${esc(S.ar)}</b><small>${esc(S.en)} · Surah ${S.n}</small>`;
- $('tabs').innerHTML=S.a.map((_,i)=>`<button data-a="${i}" aria-current="${i==s.a}" aria-label="Ayah ${i+1}">${i+1}</button>`).join('');
+ $('tabs').innerHTML=S.a.map((_,i)=>`<button data-a="${i}"${BLM[S.n+':'+(i+1)]?' class="bl"':''} aria-current="${i==s.a}" aria-label="Ayah ${i+1}">${i+1}</button>`).join('');
  const tb=$('tabs'),cur=tb.querySelector('[aria-current=true]');if(cur)tb.scrollLeft=cur.offsetLeft-tb.clientWidth/2+cur.offsetWidth/2;
  $('count').textContent=sum?'Full ayah':`Word ${s.w+1} of ${n}`;
  $('ref').textContent=`${S.tr} ${S.n}:${s.a+1}`;
@@ -365,12 +482,12 @@ function renderRead(){
  const inf=$('info');inf.classList.toggle('sum',sum);
  if(sum){const ks=[...new Set(ws.map(w=>w[4]).filter(Boolean))];const tk=[...new Set(ws.flatMap(wrules))];
   inf.innerHTML=`<div><p class="big en">${esc(A.en)}</p><p class="big ur" lang="ur" dir="rtl">${esc(A.ur)}</p></div>`+
-  `<div class="tj"><div class="tjh"><span>Tajweed in this ayah <span class="ur" lang="ur">· اس آیت میں تجوید</span></span>${tk.length?listenBtn('ayah'):''}</div><div class="tjl">${tk.map(tchip).join('')}</div><p class="tje" id="tje"></p></div>`}
+  `<div class="tj"><div class="tjh"><span>Tajweed in this ayah <span class="ur" lang="ur">· اس آیت میں تجوید</span></span>${tk.length?listenBtn('ayah'):''}</div><div class="tjl">${tk.map(tchip).join('')}</div><p class="tje" id="tje"></p></div>`+blHTML(S.n,s.a+1)}
  else{const w=ws[s.w],rk=w[4],r=rk?D.roots[rk]:null,tk=wrules(w);
   inf.innerHTML=`<div><p class="m en">${esc(w[1])}</p><p class="m ur" lang="ur" dir="rtl">${esc(w[2])}</p><p class="tr">${esc(w[3])}</p><button class="hw" data-hear="1">▶ Hear this word</button></div><div class="root">`+
   (r?`<div class="rh">${tiles(r[0])}<span class="rt">Root · ${esc(rk)} <span class="ur" lang="ur">· مادہ</span></span></div><p class="en">${esc(r[1])}</p><p class="ur" lang="ur" dir="rtl">${esc(r[2])}</p><button class="more" data-root="${ROOTS.indexOf(rk)}">${RI[rk].length} words from this root →</button>`:`<div class="rh"><span class="rt">No root — a particle or pronoun <span class="ur" lang="ur">· کوئی مادہ نہیں</span></span></div>`)+`</div>`+
   `<div class="tj"><div class="tjh"><span>Tajweed <span class="ur" lang="ur">· تجوید</span></span>${tk.length?listenBtn('word'):''}</div>`+
-  (tk.length?`<div class="tjl">${tk.map(tchip).join('')}</div><p class="tje" id="tje"></p>`:`<p class="tje"><span class="en">No special rule here — give each letter its full right.</span><span class="ur" lang="ur" dir="rtl">یہاں کوئی خاص قاعدہ نہیں — ہر حرف کو اس کا پورا حق دیں۔</span></p>`)+`</div>`}
+  (tk.length?`<div class="tjl">${tk.map(tchip).join('')}</div><p class="tje" id="tje"></p>`:`<p class="tje"><span class="en">No special rule here — give each letter its full right.</span><span class="ur" lang="ur" dir="rtl">یہاں کوئی خاص قاعدہ نہیں — ہر حرف کو اس کا پورا حق دیں۔</span></p>`)+`</div>`;const bn=BLM[S.n+':'+(s.a+1)];if(bn)inf.innerHTML+=`<div class="blk"><button class="more gold" data-blsum="1">✦ ${bn.length} balāghah note${bn.length>1?'s':''} in this ayah →</button></div>`}
  $('dots').innerHTML=n<=14?Array.from({length:n+1},(_,i)=>`<i class="${i==s.w?'on':''}"></i>`).join(''):'';
  $('prev').disabled=s.n==78&&s.a==0&&s.w==0;$('next').disabled=s.n==114&&s.a==S.a.length-1&&sum;
  size();if(still.matches)frame(3);
@@ -380,6 +497,7 @@ function renderRoot(){
  $('rhead').innerHTML=`<div class="rh">${tiles(r[0])}<span class="rt">${occ.length} words in Juz Amma <span class="ur" lang="ur">· جزء عم میں ${occ.length} الفاظ</span></span></div><p class="en" style="font:600 24px/1.3 'Cormorant Garamond',serif;margin:6px 0 0">${esc(r[1])}</p><p class="ur" lang="ur" dir="rtl" style="color:var(--rose);margin:4px 0 0">${esc(r[2])}</p>`;
  $('rlist').innerHTML=occ.map(([n,a,i])=>{const w=D.surahs[n-78].a[a].w[i];return`<button class="ri" data-go="${n}-${a}-${i}"><b lang="ar">${esc(wtext(w))}</b><span><span class="en">${esc(w[1])}</span><span class="ur" lang="ur"> ${esc(w[2])}</span></span><small>${esc(D.surahs[n-78].tr)} ${n}:${a+1}</small></button>`}).join('');
 }
+function blHTML(n,a){const bn=BLM[n+':'+a];if(!bn)return'';return`<div class="blk"><div class="tjh"><span>Balāghah <span class="ur" lang="ur">· بلاغت</span></span></div>`+bn.map(b=>{const d=TB[b[2]];return`<div class="bn"><b><span class="en">${esc(d[1])}</span><span class="ur" lang="ur"> ${esc(d[2])}</span></b><p class="en">${esc(b[3])}</p><p class="ur" lang="ur" dir="rtl">${esc(b[4])}</p></div>`}).join('')+`</div>`}
 function go(n,a,w){s.n=n;s.a=a;s.w=w;show('read')}
 function next(){const S=D.surahs[s.n-78],k=S.a[s.a].w.length;if(s.w<k)go(s.n,s.a,s.w+1);else if(s.a<S.a.length-1)go(s.n,s.a+1,0);else if(s.n<114)go(s.n+1,0,0);else stop()}
 function prev(){if(s.w>0)go(s.n,s.a,s.w-1);else if(s.a>0)go(s.n,s.a-1,D.surahs[s.n-78].a[s.a-1].w.length);else if(s.n>78){const P=D.surahs[s.n-79];go(s.n-1,P.a.length-1,P.a[P.a.length-1].w.length)}}
@@ -394,11 +512,14 @@ $('rlist').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const[n,a,i]=
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){s.l=b.dataset.l;render()}};
 $('tjt').onclick=()=>{s.tj=!s.tj;render()};
 $('info').onclick=e=>{
+ const bs=e.target.closest('[data-blsum]');if(bs){stop();go(s.n,s.a,D.surahs[s.n-78].a[s.a].w.length);return}
  const hw=e.target.closest('[data-hear]');if(hw){stopRec();playURL(`https://audio.qurancdn.com/wbw/${pad(s.n)}_${pad(s.a+1)}_${pad(s.w+1)}.mp3`);return}
  const m=e.target.closest('[data-root]');if(m){stop();s.r=+m.dataset.root;show('root');scrollTo({top:$('vRoot').offsetTop-20});return}
  const c=e.target.closest('[data-k2]');if(c){const k=c.dataset.k2,r=TR[k];document.querySelectorAll('#info .tc').forEach(x=>x.setAttribute('aria-pressed',x==c));$('tje').innerHTML=`<span class="en">${esc(r[3])}</span><span class="ur" lang="ur" dir="rtl">${esc(r[4])}</span>`;say([k]);return}
  const l=e.target.closest('[data-say]');if(l){const A=D.surahs[s.n-78].a[s.a];say(l.dataset.say=='word'?wrules(A.w[s.w]):[...new Set(A.w.flatMap(wrules))])}};
 $('legend').onclick=e=>{const b=e.target.closest('[data-say]');if(b)say([b.dataset.say])};
+$('blist').innerHTML=Object.keys(TB).map(k=>{const d=TB[k],ex=BL.filter(b=>b[2]===k);if(!ex.length)return'';return`<div class="lg"><span class="tc" style="--c:#e6c36a"><i></i><span>${esc(d[1])}</span></span><p class="ur" lang="ur" dir="rtl" style="color:#e6c36a">${esc(d[2])}</p><p class="en">${esc(d[3])}</p><p class="ur" lang="ur" dir="rtl">${esc(d[4])}</p><div class="rfs">${ex.map(b=>`<button data-ga="${b[0]}-${b[1]}">${b[0]}:${b[1]}</button>`).join('')}</div></div>`}).join('');
+$('blist').onclick=e=>{const b=e.target.closest('[data-ga]');if(!b||!D)return;const[n,a]=b.dataset.ga.split('-').map(Number);stop();go(n,a-1,D.surahs[n-78].a[a-1].w.length);scrollTo({top:$('vRead').offsetTop-20})};
 addEventListener('keydown',e=>{if(s.v!=='read')return;if(e.key=='ArrowRight'){stop();next()}else if(e.key=='ArrowLeft'){stop();prev()}});
 let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 $('stage').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60){stop();dx<0?next():prev()}});
